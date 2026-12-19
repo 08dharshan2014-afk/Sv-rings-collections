@@ -1,0 +1,35 @@
+SV RINGS COLLECTION — PIN-ONLY ADMIN SETUP
+
+Your single HTML file now has:
+- Public customer storefront
+- Settings gear -> PIN prompt -> Admin dashboard
+- No email/password login UI
+- Product add/hide/delete, product photos in Supabase Storage
+- Customer orders list and status updates
+- No WhatsApp order button
+
+IMPORTANT SECURITY
+The PIN is checked by a Supabase Edge Function. The PIN and service-role key are NOT placed in the HTML.
+The PIN you requested is 11221122. It is short/easy to guess, so change it to a stronger PIN before publishing if possible.
+This simple PIN endpoint does not implement brute-force rate limiting. For a public production store, add rate limiting/CAPTCHA or use Supabase Auth with MFA.
+
+SUPABASE SETUP
+1. In Supabase SQL Editor, run the schema setup SQL you already received (products, orders, ring-photos bucket).
+   Public product reads and customer order inserts should remain enabled by RLS.
+   The Edge Function uses the service-role key server-side for admin-only operations.
+2. Install Supabase CLI and link your project:
+   supabase login
+   supabase link --project-ref cduondeuguanbbievnoy
+3. Set function secrets:
+   supabase secrets set SV_ADMIN_PIN=11221122
+   supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+   (Use your project's service_role/secret key only in the CLI secret command. Never put it in HTML or share it in chat.)
+4. Deploy:
+   supabase functions deploy sv-admin --no-verify-jwt
+5. The HTML already contains your project URL and publishable key. Upload this one HTML file to your static host.
+
+FILES
+- SV_Rings_Collection_PIN_Admin.html
+- supabase/functions/sv-admin/index.ts
+
+The Edge Function must be deployed for the PIN-only Admin panel to work. The assistant cannot deploy it to your Supabase account from this chat.
